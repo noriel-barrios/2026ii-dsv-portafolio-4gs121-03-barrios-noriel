@@ -62,3 +62,60 @@ mostrar("Plan de vacunación de un cachorro", [
   ),
   `Total del plan: ${formatearPrecio(totalPlan)}`,
 ]);
+
+
+// =====================================================================
+// PASO 5 · Clase Cita con estado privado y validación
+// =====================================================================
+class Cita {
+  #estado = "pendiente";
+
+  constructor(mascota, codigoServicio, fecha) {
+    if (!mascota?.trim()) {
+      throw new Error("Falta el nombre de la mascota");
+    }
+    const servicio = SERVICIOS.find((s) => s.codigo === codigoServicio);
+    if (!servicio) {
+      throw new Error(`El servicio ${codigoServicio} no existe`);
+    }
+    if (!fecha) {
+      throw new RangeError("La cita necesita una fecha");
+    }
+    this.mascota = mascota.trim();
+    this.servicio = servicio;
+    this.fecha = fecha;
+  }
+
+  get estado() {
+    return this.#estado;
+  }
+
+  confirmar() {
+    this.#estado = "confirmada";
+  }
+
+  resumen() {
+    return `${this.mascota} · ${this.servicio.nombre} · ${this.fecha} · ${this.#estado}`;
+  }
+}
+
+
+// =====================================================================
+// PASO 6 · try...catch: una cita válida y dos inválidas
+// =====================================================================
+const solicitudes = [
+  ["Luna", "CON-01", "2026-12-10"],   // válida
+  ["Rocky", "PEL-99", "2026-12-11"],  // servicio inexistente
+  ["Kira", "VAC-03", ""],             // sin fecha
+];
+
+for (const [mascota, codigo, fecha] of solicitudes) {
+  try {
+    const cita = new Cita(mascota, codigo, fecha);
+    cita.confirmar();
+    mostrar("Cita registrada", cita.resumen());
+  } catch (error) {
+    console.error(`${error.name}: ${error.message}`);
+    mostrar("No se pudo registrar la cita", `${mascota}: ${error.message}`, "error");
+  }
+}
