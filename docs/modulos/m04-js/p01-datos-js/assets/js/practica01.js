@@ -29,3 +29,36 @@ function formatearPrecio(valor) {
   }
   return `B/. ${valor.toFixed(2)}`;
 }
+
+
+// =====================================================================
+// PASO 3 · filter + map: servicios de una categoría
+// =====================================================================
+const CATEGORIA = "vacunas";
+
+const deLaCategoria = SERVICIOS.filter((servicio) => servicio.categoria === CATEGORIA);
+
+const lineas = deLaCategoria.map(({ nombre, precioPerro, precioGato, duracionMin }) =>
+  `${nombre} · perro ${formatearPrecio(precioPerro)} · gato ${formatearPrecio(precioGato)} · ${duracionMin} min`
+);
+
+mostrar(`Servicios de la categoría «${CATEGORIA}»`, lineas);
+
+
+// =====================================================================
+// PASO 4 · reduce: costo de un plan de vacunación
+// =====================================================================
+const PLAN_CACHORRO = ["VAC-02", "VAC-02", "VAC-04", "VAC-01"];
+
+const dosisDelPlan = PLAN_CACHORRO.map((codigo) =>
+  SERVICIOS.find((servicio) => servicio.codigo === codigo)
+);
+
+const totalPlan = dosisDelPlan.reduce((total, servicio) => total + servicio.precioPerro, 0);
+
+mostrar("Plan de vacunación de un cachorro", [
+  ...dosisDelPlan.map((servicio, i) =>
+    `Dosis ${i + 1}: ${servicio.nombre} · ${formatearPrecio(servicio.precioPerro)}`
+  ),
+  `Total del plan: ${formatearPrecio(totalPlan)}`,
+]);
