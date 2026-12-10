@@ -77,3 +77,8 @@ input[type="radio"] {
   width: 1.5rem;
   height: 1.5rem;
 }
+
+/* El encabezado de acciones oculto queda dentro del contenedor desplazable. */
+[aria-labelledby="cap-servicios"] {
+  position: relative;
+}
