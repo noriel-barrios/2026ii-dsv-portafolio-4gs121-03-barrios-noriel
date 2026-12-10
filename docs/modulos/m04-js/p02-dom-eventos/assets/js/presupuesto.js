@@ -114,20 +114,58 @@ filtroEspecie.addEventListener("change", pintarPlan);
 // PASO 3 · Mi plan
 // =====================================================================
 
-// TODO 3.1 precioSegunEspecie(servicio): devuelve precioPerro o precioGato
-//   según lo elegido en filtroEspecie.
 function precioSegunEspecie(servicio) {
-
+  return filtroEspecie.value === "perro" ? servicio.precioPerro : servicio.precioGato;
 }
 
-// TODO 3.2 pintarPlan(): lista del plan, aviso de plan vacío y total.
 function pintarPlan() {
+  const elegidos = plan.map((codigo) => SERVICIOS.find((s) => s.codigo === codigo));
 
+  const items = elegidos.map((servicio) => {
+    const li = document.createElement("li");
+    li.dataset.codigo = servicio.codigo;
+
+    const precio = precioSegunEspecie(servicio);
+    const texto = document.createElement("span");
+    texto.textContent = precio === null
+      ? `${servicio.nombre} · no aplica a esta especie`
+      : `${servicio.nombre} · ${formatearPrecio(precio)}`;
+    if (precio === null) texto.classList.add("no-suma");
+
+    const quitar = document.createElement("button");
+    quitar.type = "button";
+    quitar.textContent = "Quitar";
+    li.append(texto, quitar);
+    return li;
+  });
+  listaPlan.replaceChildren(...items);
+
+  planVacio.hidden = plan.length > 0;
+
+  const total = elegidos.reduce((suma, s) => suma + (precioSegunEspecie(s) ?? 0), 0);
+  totalPlan.textContent = formatearPrecio(total);
 }
 
-// TODO 3.3 UN solo manejador "click" en tablaServicios para todos los «Agregar».
+tablaServicios.addEventListener("click", (event) => {
+  const boton = event.target.closest("button[data-codigo]");
+  if (!boton) return;
 
-// TODO 3.4 UN solo manejador "click" en listaPlan para todos los «Quitar».
+  const codigo = boton.dataset.codigo;
+  if (!plan.includes(codigo)) {
+    plan.push(codigo);
+    pintarTabla();
+    pintarPlan();
+  }
+});
+
+listaPlan.addEventListener("click", (event) => {
+  const boton = event.target.closest("button");
+  if (!boton) return;
+  const codigo = boton.closest("li").dataset.codigo;
+  plan.splice(plan.indexOf(codigo), 1);
+  pintarTabla();
+  pintarPlan();
+});
 
 
 // =====================================================================
@@ -162,8 +200,6 @@ function revisarFecha() {
 // =====================================================================
 // INICIO
 // =====================================================================
-// TODO Llama aquí, en este orden, a llenarCategorias(), pintarTabla() y pintarPlan().
-//   (Ve descomentando cada línea cuando hayas escrito su función.)
 llenarCategorias();
 pintarTabla();
-// pintarPlan();
+pintarPlan();
