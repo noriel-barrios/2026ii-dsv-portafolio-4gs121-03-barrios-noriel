@@ -79,22 +79,35 @@ function crearFila(servicio) {
 }
 
 function pintarTabla() {
-  const filas = SERVICIOS.map(crearFila);
-  tablaServicios.replaceChildren(...filas);
+  const categoria = filtroCategoria.value;
+  const texto = buscar.value.trim().toLowerCase();
+
+  const visibles = SERVICIOS.filter((s) =>
+    (categoria === "todas" || s.categoria === categoria) &&
+    s.nombre.toLowerCase().includes(texto));
+
+  tablaServicios.replaceChildren(...visibles.map(crearFila));
+  sinResultados.hidden = visibles.length > 0;
 }
 
 // =====================================================================
 // PASO 2 · Filtros
 // =====================================================================
 
-// TODO 2.1 llenarCategorias(): una <option> por cada categoría distinta.
 function llenarCategorias() {
-
+  const categorias = [...new Set(SERVICIOS.map((s) => s.categoria))];
+  const opciones = categorias.map((categoria) => {
+    const opcion = document.createElement("option");
+    opcion.value = categoria;
+    opcion.textContent = categoria;
+    return opcion;
+  });
+  filtroCategoria.append(...opciones);
 }
 
-// TODO 2.2 Vuelve a pintarTabla() y agrégale los dos filtros (categoría y texto).
-
-// TODO 2.3 Escribe aquí los tres addEventListener de los filtros.
+filtroCategoria.addEventListener("change", pintarTabla);
+buscar.addEventListener("input", pintarTabla);
+filtroEspecie.addEventListener("change", pintarPlan);
 
 
 // =====================================================================
@@ -151,6 +164,6 @@ function revisarFecha() {
 // =====================================================================
 // TODO Llama aquí, en este orden, a llenarCategorias(), pintarTabla() y pintarPlan().
 //   (Ve descomentando cada línea cuando hayas escrito su función.)
-// llenarCategorias();
+llenarCategorias();
 pintarTabla();
 // pintarPlan();
