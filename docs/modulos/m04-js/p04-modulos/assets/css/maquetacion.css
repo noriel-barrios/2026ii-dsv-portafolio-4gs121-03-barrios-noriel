@@ -1,0 +1,112 @@
+/* =====================================================================
+   maquetacion.css — Componentes maquetados de ConSentidos
+   Desarrollo de Software V · Módulo III · Práctica 2
+
+   Cómo funciona
+   - Se enlaza después de consentidos.css y de tema.css en las seis
+     páginas principales. Reutiliza el espaciado y los colores del tema.
+   - Solo aplica lo visto en la Unidad 2: modelo de caja, flotación,
+     posicionamiento, z-index, aspect-ratio y object-fit. Nada de
+     Flexbox, Grid ni consultas de medios (Unidad 3).
+
+   Secciones
+   1. Miniaturas de los servicios (float, clear, aspect-ratio, object-fit)
+   2. Figura flotante de la vacuna antirrábica (float + flow-root)
+   3. Acceso de urgencias (position: fixed y z-index)
+   4. Glosario con términos adhesivos (position: sticky)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Miniaturas de los servicios (servicios.html, #atencion-clinica)
+   --------------------------------------------------------------------- */
+
+#atencion-clinica {
+  display: flow-root;
+}
+
+#atencion-clinica h3 {
+  clear: left;
+}
+
+#atencion-clinica .miniatura {
+  float: left;
+  width: 6rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0.25rem var(--e2) var(--e1) 0;
+  border-radius: var(--radio);
+}
+
+/* ---------------------------------------------------------------------
+   2. Figura flotante (servicios.html, #vacuna-antirrabica)
+   --------------------------------------------------------------------- */
+
+#vacuna-antirrabica {
+  display: flow-root; /* Contiene la figura dentro de la tarjeta. */
+  padding: var(--e3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--superficie);
+}
+
+.figura-flotante {
+  float: right;
+  width: min(40%, 14rem);
+  margin: 0 0 var(--e2) var(--e3);
+}
+
+.figura-flotante img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------
+   3. Acceso de urgencias (las seis páginas principales)
+   --------------------------------------------------------------------- */
+
+.urgencias {
+  position: fixed;
+  right: var(--e2);
+  bottom: var(--e2);
+  z-index: 2; /* El pie tiene z-index: 1 en consentidos.css. */
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background-color: #B42318;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.urgencias:hover {
+  background-color: #8F1D13;
+}
+
+body > header .urgencias:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.urgencias::before {
+  content: "\f095" / "";
+  margin-right: 0.4em;
+  font: var(--fa-font-solid);
+}
+
+/* Deja la última línea del pie libre al llegar al final de la página. */
+body > footer {
+  padding-bottom: 5rem;
+}
+
+/* ---------------------------------------------------------------------
+   4. Glosario con términos adhesivos (servicios.html, #glosario)
+   --------------------------------------------------------------------- */
+
+#glosario dt {
+  position: sticky;
+  top: 0;
+  padding: var(--e1) 0;
+  background-color: var(--fondo); /* Cubre el término anterior al cruzarlo. */
+  border-bottom: 1px solid var(--borde);
+}
