@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Consulta el catálogo de ejemplares disponibles y los préstamos activos de la Biblioteca Universitaria.">
+  <meta name="author" content="Victorio Cibala">
+  <title>Catálogo y préstamos | Biblioteca Universitaria</title>
+  <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/tablas.css">
+  <link rel="stylesheet" href="assets/css/formularios.css">
+  <!-- Laboratorio 4 -->
+  <link rel="stylesheet" href="assets/css/lab04.css">
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/catalogo.js" defer></script>
+  <script src="assets/js/prestamos.js" defer></script>
+</head>
+<body id="arriba">
+  <a href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <img src="assets/img/logo-biblioteca.svg" alt="">
+    <hgroup>
+      <h1>Catálogo y préstamos</h1>
+      <p>Biblioteca Universitaria</p>
+    </hgroup>
+    <p>
+      Equipo 03 · Grupo 4GS121<br>
+      Noriel Barrios · 4GS121-03<br>
+      Victorio Cibala · 4GS121-04<br>
+      Hector Uribe · 4GS121-15
+    </p>
+  </header>
+
+  <nav id="menu" aria-label="Navegación del sitio">
+    <h2>La biblioteca</h2>
+    <ul>
+      <li><a href="index.html">Préstamo a domicilio</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+    <section id="catalogo">
+      <h2>Colección General</h2>
+      <p id="estado-catalogo" class="estado" role="status"></p>
+      <div tabindex="0" role="region" aria-labelledby="cap-catalogo">
+        <table>
+          <caption id="cap-catalogo">Títulos de la Colección General y sus ejemplares</caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <colgroup>
+            <col>
+          </colgroup>
+          <colgroup>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th id="col-titulo" scope="col" rowspan="2">Título</th>
+              <th id="col-autor" scope="col" rowspan="2">Autor</th>
+              <th id="col-anio" scope="col" rowspan="2">Año</th>
+              <th id="ej-sala" scope="col" rowspan="2">En sala (e.1)</th>
+              <th id="ej-dom" scope="colgroup" colspan="2">A domicilio (e.2 en adelante)</th>
+            </tr>
+            <tr>
+              <th id="ej-dom-total" scope="col" headers="ej-dom">Ejemplares</th>
+              <th id="ej-dom-disp" scope="col" headers="ej-dom">Disponibles</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-catalogo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mis-prestamos">
+      <h2>Mis préstamos</h2>
+      <p id="estado-prestamos" class="estado" role="status"></p>
+      <div tabindex="0" role="region" aria-labelledby="cap-prestamos">
+        <table aria-describedby="nota-prestamos">
+          <caption id="cap-prestamos">Préstamos activos de la cuenta</caption>
+          <thead>
+            <tr>
+              <th scope="col">Título</th>
+              <th scope="col">Ejemplar</th>
+              <th scope="col">Prestado el</th>
+              <th scope="col">Devolver el</th>
+              <th scope="col">Renovaciones</th>
+              <th scope="col">Renovar</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-prestamos"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="5">Préstamos activos</th>
+              <td id="total-prestamos">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p id="nota-prestamos">
+        Cada préstamo se renueva hasta tres veces, siempre que la cuenta no tenga adeudos ni multas. El segundo ya no admite más renovaciones.
+      </p>
+      <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <address>Biblioteca Universitaria · Avenida de la Biblioteca, Santiago, Veraguas, Panamá</address>
+    <p>Última actualización: <time datetime="2026-11-22">22 de noviembre de 2026</time></p>
+    <p>Los datos del catálogo, los préstamos y el contacto son ficticios.</p>
+    <p><a href="#arriba">Volver arriba</a></p>
+  </footer>
+</body>
+</html>
