@@ -37,6 +37,10 @@
     --texto-suave: #9FB0C6;
     --marino-claro: #22334A;
   }
+
+  #proyecto .entregas a {
+    color: var(--texto);
+  }
 }
 
 * { box-sizing: border-box; }
